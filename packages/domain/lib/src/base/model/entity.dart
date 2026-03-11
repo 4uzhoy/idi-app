@@ -1,4 +1,5 @@
 import 'package:common/common.dart';
+import 'package:domain/src/base/model/value_object.dart';
 
 /// {@template entity}
 /// Base class for entities
@@ -14,16 +15,10 @@ import 'package:common/common.dart';
 /// {@endtemplate}
 @immutable
 abstract base class Entity {
-  const Entity({
-    required this.id,
-    this.name,
-    this.description,
-    this.createdAt,
-    this.updatedAt,
-  });
+  const Entity({required this.id, this.name, this.description, this.createdAt, this.updatedAt});
 
   /// Unique identifier of the entity.
-  final String id;
+  final ID id;
 
   /// Optional human readable name.
   final String? name;
@@ -45,7 +40,7 @@ abstract base class Entity {
 
   /// Returns the ID as a code by splitting UUID.
   ///
-  String get idAsCode => id.splitUuid();
+  String get idAsCode => id.value.splitUuid();
 
   @override
   bool operator ==(Object other) {

@@ -54,3 +54,5 @@ macos/
 
 #WEB
 node_modules/
+
+.temp/

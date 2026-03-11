@@ -11,8 +11,6 @@ import 'package:ignitor/src/common/client/rest_client_api.dart';
 import 'package:ignitor/src/common/constant/config.dart';
 import 'package:ignitor/src/common/controller/controller_observer.dart';
 import 'package:ignitor/src/features/initialization/model/dependencies.dart';
-import 'package:ignitor/src/features/quotes/data/repository/quotes_repository.dart';
-import 'package:ignitor/src/features/quotes/data/source/quotes_remote_data_source.dart';
 import 'package:kv_preferences/kv_preferences.dart';
 
 final List<ExecutorStep<Dependencies>> _initializationSteps =
@@ -63,11 +61,7 @@ final List<ExecutorStep<Dependencies>> _initializationSteps =
       /// --- Repositories Initialization ---
       /// ===================================
       ..addAll([
-        ExecutorStep('Quotes Repository', (deps) {
-          deps.quotesRepository = QuotesRepositoryImpl(
-            quotesRemoteDataSource: QuotesRemoteDataSourceImpl(api$quotes: ClientApi$Quotes(client: deps.restClient)),
-          );
-        }),
+      
       ])
       // ..addAll([
       //   ExecutorStep(

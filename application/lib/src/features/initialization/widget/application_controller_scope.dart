@@ -1,7 +1,6 @@
 import 'package:control/control.dart';
 import 'package:flutter/material.dart';
 import 'package:ignitor/src/features/initialization/model/dependencies.dart';
-import 'package:ignitor/src/features/quotes/controller/quotes_controller.dart';
 
 /// Provides application-wide controllers using the dependencies from the context.
 class ApplicationControllerScope extends StatelessWidget {
@@ -14,9 +13,9 @@ class ApplicationControllerScope extends StatelessWidget {
     final dps = context.dependencies;
     return MultiControllerScope(
       controllers: <ControllerBuilder>[
-        provide<QuotesController>(
-          () => QuotesController(quotesRepository: dps.quotesRepository),
-        ),
+        // provide<QuotesController>(
+        //   () => QuotesController(quotesRepository: dps.quotesRepository),
+        // ),
       ],
       child: child,
     );

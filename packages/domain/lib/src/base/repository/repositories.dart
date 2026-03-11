@@ -37,7 +37,7 @@ abstract interface class Referrable<T extends Entity> {
 /// {@endtemplate}
 abstract interface class Removable {
   /// Remove entity by id
-  Future<void> removeById(String id);
+  Future<void> removeById(ID id);
 }
 
 /// {@template creatable}

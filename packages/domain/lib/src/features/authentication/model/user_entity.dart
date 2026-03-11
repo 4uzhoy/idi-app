@@ -2,12 +2,7 @@ import 'package:domain/domain.dart';
 
 /// User entity with authentication state
 sealed class UserEntity extends Entity {
-  const UserEntity({
-    required super.id,
-    super.name,
-    super.createdAt,
-    super.updatedAt,
-  });
+  const UserEntity({required UserID id, super.name, super.createdAt, super.updatedAt}) : super(id: id);
 
   /// User is authenticated
   bool get isAuthenticated => this is AuthenticatedUser;
@@ -41,5 +36,11 @@ final class AnonymousUser extends UserEntity {
 
 /// Unauthenticated user (not logged in)
 final class UnauthenticatedUser extends UserEntity {
-  const UnauthenticatedUser() : super(id: '');
+  const UnauthenticatedUser() : super(id: const UserID.empty());
+}
+
+final class UserID extends ID {
+  const UserID(super.value);
+
+  const UserID.empty() : super('');
 }

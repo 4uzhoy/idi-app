@@ -34,3 +34,12 @@ abstract base class ValueObject {
   @override
   int get hashCode => Object.hashAll(props);
 }
+
+abstract base class ID extends ValueObject {
+  const ID(this.value);
+
+  final String value;
+
+  @override
+  List<Object?> get props => [value];
+}
